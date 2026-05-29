@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  
+  /* Clinical color palette */
+  --color-health-50: #f0f9ff;
+  --color-health-100: #e0f2fe;
+  --color-health-500: #0284c7;
+  --color-health-600: #0369a1;
+  --color-health-700: #075985;
+  
+  --color-clinical-50: #f8fafc;
+  --color-clinical-100: #f1f5f9;
+  --color-clinical-200: #e2e8f0;
+  --color-clinical-300: #cbd5e1;
+  --color-clinical-400: #94a3b8;
+  --color-clinical-500: #64748b;
+  --color-clinical-600: #475569;
+  --color-clinical-700: #334155;
+  --color-clinical-800: #1e293b;
+  --color-clinical-900: #0f172a;
+  
+  /* Vivid clinical alert accents */
+  --color-alert-crimson: #dc2626;
+  --color-alert-crimson-bg: #fef2f2;
+  --color-alert-amber: #d97706;
+  --color-alert-amber-bg: #fffbeb;
+  --color-alert-emerald: #10b981;
+  --color-alert-emerald-bg: #ecfdf5;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-clinical-50);
+  color: var(--color-clinical-800);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar for clinical dashboard feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-clinical-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-clinical-300);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-clinical-400);
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark-glass-panel {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Pulse animation for active sensors */
+@keyframes sensor-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.95); }
+}
+
+.animate-sensor {
+  animation: sensor-pulse 2s infinite ease-in-out;
+}
